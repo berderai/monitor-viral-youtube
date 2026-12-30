@@ -85,6 +85,14 @@
       line-height: 1.1;
       color: #0f172a;
     }
+    .designer-credit {
+      font-size: 13.5px;
+      font-style: normal;
+      font-weight: 500;
+      color: #475569;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
     .tag-filter {
       display: inline-block;
       font-size: 12px;
@@ -565,6 +573,7 @@
         <div style="flex:1;">
           <div class="title-row">
             <h1>MONITOR VIRAL YOUTUBE</h1>
+            <span class="designer-credit">didisain oleh Krisna</span>
             <span class="tag-filter">Video Reguler • Tanpa Shorts &amp; Live</span>
           </div>
           <p class="brand-sub">Laporan Viralitas, Delta &amp; Performa 20 Video Terbaru Portal Berita</p>
@@ -617,7 +626,7 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input id="searchInput" type="search" placeholder="Cari nama channel atau kata di judul video..." />
+          <input id="searchInput" type="search" placeholder="Cari nama channel atau kata di caption..." />
         </div>
         <select id="channelFilter">
           <option value="ALL">Semua Channel</option>
@@ -645,7 +654,7 @@
               <th>VIRALITAS</th>
               <th style="text-align:center;">DELTA</th>
               <th>THUMBNAIL</th>
-              <th>JUDUL VIDEO</th>
+              <th>CAPTION</th>
               <th>USIA VIDEO</th>
               <th>DURASI</th>
               <th>VIEWS</th>
@@ -668,7 +677,7 @@
 
   <script>
     // GANTI URL DI BAWAH INI dengan URL Web App Google Apps Script Anda (hasil Deploy -> Web App)
-    const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxi99BaILol_Q048fwYgXeuyz0fA6LDJ_3_7Np6QRgQ8CEVkQj_rUwtrvgChFLMkowMjw/exec';
+    const WEBAPP_URL = 'TEMPEL_URL_WEB_APP_APPS_SCRIPT_DI_SINI';
     const PASS_KEY = 'yt_monitor_web_pass';
 
     let allRows = [];
@@ -682,6 +691,23 @@
     function fmtNum(n) {
       const num = Number(n || 0);
       return Number.isFinite(num) ? num.toLocaleString('id-ID') : '0';
+    }
+
+    function fmtCompactPlus(n) {
+      const val = Math.round(Number(n || 0));
+      if (!Number.isFinite(val) || val <= 0) return '0';
+      if (val >= 1000000) return '+' + Math.round(val / 1000000) + 'M';
+      if (val >= 1000) return '+' + Math.round(val / 1000) + 'K';
+      return '+' + val;
+    }
+
+    function fmtDeltaDisplay(row) {
+      const num = Number(row.DELTA_NUM);
+      if (Number.isFinite(num) && num >= 0) return fmtCompactPlus(num);
+      const raw = String(row.DELTA || '-').trim();
+      if (!raw || raw === '-') return '-';
+      const cleaned = raw.replace(/\/jam/gi, '').replace(/(\d+)[.,]\d+([KM])/gi, '$1$2').trim();
+      return cleaned || '-';
     }
 
     function parseAgeMinutes(raw) {
@@ -740,13 +766,13 @@
       document.getElementById('cardTotal').textContent = rows.length + ' Video';
       document.getElementById('cardAccounts').textContent = 'Diambil dari ' + chCount + ' channel berita';
 
-      document.getElementById('cardTopVph').textContent = fmtNum(topVph.VIRALITAS) + '/jam';
-      document.getElementById('cardTopVphSub').textContent = `${topVph.CHANNEL} • ${topVph.JUDUL}`;
+      document.getElementById('cardTopVph').textContent = fmtCompactPlus(topVph.VIRALITAS);
+      document.getElementById('cardTopVphSub').textContent = `${topVph.CHANNEL} • ${topVph.CAPTION || topVph.JUDUL || ''}`;
 
       const hasDelta = topDelta && Number(topDelta.DELTA_NUM) >= 0;
-      document.getElementById('cardTopDelta').textContent = hasDelta ? topDelta.DELTA : 'Menunggu siklus 2';
+      document.getElementById('cardTopDelta').textContent = hasDelta ? fmtDeltaDisplay(topDelta) : 'Menunggu siklus 2';
       document.getElementById('cardTopDeltaSub').textContent = hasDelta
-        ? `${topDelta.CHANNEL} • ${topDelta.JUDUL}`
+        ? `${topDelta.CHANNEL} • ${topDelta.CAPTION || topDelta.JUDUL || ''}`
         : 'Delta aktif otomatis mulai siklus ke-2';
 
       document.getElementById('cardNewestAge').textContent = newest.USIA_VIDEO || '-';
@@ -788,7 +814,8 @@
       let filtered = allRows.filter((r) => {
         if (ch !== 'ALL' && r.CHANNEL !== ch) return false;
         if (q) {
-          const hay = `${r.CHANNEL} ${r.JUDUL}`.toLowerCase();
+          const cap = r.CAPTION || r.JUDUL || '';
+          const hay = `${r.CHANNEL} ${cap}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -819,11 +846,12 @@
           ? `<a class="thumb-wrap" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="${esc(thumbHref)}" alt="Thumbnail" /></a>`
           : '-';
 
-        const rawDelta = String(r.DELTA || '-').trim();
+        const rawDelta = fmtDeltaDisplay(r);
         const deltaHtml = rawDelta.startsWith('+')
-          ? `<span class="delta-pos">${esc(rawDelta)}</span>`
+          ? `<span class="delta-pos" title="Exact: ${fmtNum(r.DELTA_NUM)}">${esc(rawDelta)}</span>`
           : `<span class="delta-flat">${esc(rawDelta)}</span>`;
 
+        const captionText = r.CAPTION || r.JUDUL || '-';
         const tier = getTierClass(idx);
         const topRank = top10Map.get(r.URL_VIDEO) || 0;
         const fireHtml = renderFireIcon(topRank);
@@ -838,13 +866,13 @@
             </td>
             <td>
               <div class="vph-cell">
-                <span class="vph-badge ${tier}">${fmtNum(r.VIRALITAS)}/jam</span>
+                <span class="vph-badge ${tier}" title="Exact: ${fmtNum(r.VIRALITAS)}">${fmtCompactPlus(r.VIRALITAS)}</span>
                 ${fireHtml}
               </div>
             </td>
             <td class="num-cell" style="text-align:center;">${deltaHtml}</td>
             <td>${thumbCell}</td>
-            <td><div class="title-cell" title="${esc(r.JUDUL)}">${esc(r.JUDUL || '-')}</div></td>
+            <td><div class="title-cell" title="${esc(captionText)}">${esc(captionText)}</div></td>
             <td class="nowrap" title="Publish: ${esc(r.WAKTU_PUBLISH)}">${esc(r.USIA_VIDEO || '-')}</td>
             <td class="nowrap">${esc(r.DURASI || '-')}</td>
             <td class="num-cell">${fmtNum(r.VIEWS)}</td>
