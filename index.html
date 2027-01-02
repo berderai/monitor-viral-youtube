@@ -39,9 +39,9 @@
       background: var(--yt-bar);
     }
     .container {
-      max-width: 1460px;
+      max-width: 1640px;
       margin: 0 auto;
-      padding: 24px 20px 48px;
+      padding: 20px 14px 44px;
     }
 
     /* Header */
@@ -295,23 +295,23 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: 13px;
     }
     thead th {
       background: #18181b;
       color: #f8fafc;
       text-align: left;
-      padding: 13px 14px;
-      font-size: 12px;
+      padding: 11px 8px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.35px;
       white-space: nowrap;
       position: sticky;
       top: 0;
       z-index: 2;
     }
     tbody td {
-      padding: 13px 14px;
+      padding: 10px 8px;
       border-bottom: 1px solid #f1f5f9;
       vertical-align: middle;
     }
@@ -331,18 +331,23 @@
     .rank-num {
       font-weight: 700;
       color: #64748b;
-      width: 44px;
+      width: 36px;
       text-align: center;
+    }
+    .channel-cell {
+      min-width: 130px;
+      max-width: 175px;
     }
     .channel-name {
       font-weight: 700;
       color: #0f172a;
-      font-size: 14px;
-      white-space: nowrap;
+      font-size: 13px;
+      line-height: 1.3;
+      word-break: break-word;
     }
     .sub-count {
       margin-top: 2px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
       white-space: nowrap;
     }
@@ -425,11 +430,12 @@
     }
 
     .title-cell {
-      min-width: 240px;
-      max-width: 360px;
+      min-width: 150px;
+      max-width: 230px;
       color: #1e293b;
-      font-size: 13px;
+      font-size: 12.8px;
       font-weight: 600;
+      line-height: 1.38;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -444,14 +450,14 @@
     .link-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       background: #ffffff;
       color: #0f172a;
       border: 1px solid #cbd5e1;
       text-decoration: none;
       font-weight: 700;
-      font-size: 12.5px;
-      padding: 6px 12px;
+      font-size: 12px;
+      padding: 5px 10px;
       border-radius: 999px;
       white-space: nowrap;
       transition: all 0.15s ease;
@@ -461,20 +467,25 @@
       color: #dc2626;
       background: #fef2f2;
     }
-    .thumb-wrap {
-      display: inline-block;
-      width: 96px;
-      height: 54px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid #e2e8f0;
-      background: #f1f5f9;
+    .thumb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .thumb-btn:hover {
+      background: #fee2e2;
+      border-color: #ef4444;
+      transform: translateY(-1px);
     }
 
     .state-box {
@@ -540,6 +551,208 @@
       color: #dc2626;
       min-height: 18px;
     }
+
+    /* Aesthetic Thumbnail Lightbox Popup */
+    .thumb-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 99990;
+      background: rgba(9, 13, 24, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      animation: modalFadeIn 0.18s ease-out;
+    }
+    .thumb-modal.open { display: flex; }
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .thumb-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      background: linear-gradient(165deg, rgba(17, 24, 39, 0.97) 0%, rgba(15, 23, 42, 0.99) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      overflow: hidden;
+      color: #f8fafc;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      animation: modalPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: scale(0.93) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .thumb-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .thumb-meta { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .thumb-meta-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .thumb-user {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .thumb-viral-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffffff;
+      background: #dc2626;
+    }
+    .thumb-delta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.32);
+    }
+    .thumb-delta-pill[hidden] { display: none; }
+    .thumb-stats { font-size: 12px; color: #94a3b8; font-weight: 500; }
+    .thumb-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .thumb-close:hover {
+      background: rgba(220, 38, 38, 0.88);
+      border-color: rgba(220, 38, 38, 0.95);
+      color: #ffffff;
+      transform: rotate(90deg);
+    }
+    .thumb-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, #1e293b 0%, #090d16 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      max-height: 64vh;
+      padding: 12px;
+    }
+    .thumb-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(64vh - 24px);
+      width: auto;
+      height: auto;
+      border-radius: 14px;
+      object-fit: contain;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.2s ease;
+    }
+    .thumb-stage img.loading { opacity: 0; }
+    .thumb-loader {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.16);
+      border-top-color: #f8fafc;
+      animation: thumbSpin 0.8s linear infinite;
+      display: none;
+    }
+    .thumb-loader.active { display: block; }
+    @keyframes thumbSpin { to { transform: rotate(360deg); } }
+    .thumb-fallback { display: none; text-align: center; padding: 28px 18px; color: #cbd5e1; font-size: 13px; }
+    .thumb-fallback.active { display: block; }
+    .thumb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .thumb-nav:hover { background: rgba(220, 38, 38, 0.88); transform: translateY(-50%) scale(1.06); }
+    .thumb-nav.prev { left: 10px; }
+    .thumb-nav.next { right: 10px; }
+    .thumb-nav[hidden] { display: none; }
+    .thumb-dialog-foot {
+      padding: 13px 16px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .thumb-caption {
+      font-size: 12.8px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .thumb-actions { display: flex; gap: 9px; align-items: center; }
+    .thumb-act-primary {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.28);
+      transition: transform 0.12s ease;
+    }
+    .thumb-act-primary:hover { transform: translateY(-1px); }
+    .thumb-act-secondary {
+      text-decoration: none;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.12s ease;
+    }
+    .thumb-act-secondary:hover { background: rgba(255, 255, 255, 0.14); }
   </style>
 </head>
 <body>
@@ -559,6 +772,38 @@
       <button class="auth-btn" type="submit">Buka Laporan</button>
       <div id="authErr" class="auth-err"></div>
     </form>
+  </div>
+
+  <div id="thumbModal" class="thumb-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="thumbModalUser">
+    <div class="thumb-dialog">
+      <div class="thumb-dialog-head">
+        <div class="thumb-meta">
+          <div class="thumb-meta-top">
+            <span id="thumbModalUser" class="thumb-user">Channel</span>
+            <span id="thumbModalViral" class="thumb-viral-pill">-</span>
+            <span id="thumbModalDelta" class="thumb-delta-pill" hidden>+0</span>
+          </div>
+          <div id="thumbModalStats" class="thumb-stats">-</div>
+        </div>
+        <button id="thumbModalClose" class="thumb-close" type="button" aria-label="Tutup popup">&times;</button>
+      </div>
+      <div class="thumb-stage">
+        <div id="thumbLoader" class="thumb-loader"></div>
+        <img id="thumbModalImg" src="" alt="Thumbnail Video YouTube" referrerpolicy="no-referrer" />
+        <div id="thumbFallback" class="thumb-fallback">
+          Gambar thumbnail tidak dapat dimuat langsung.
+        </div>
+        <button id="thumbPrevBtn" class="thumb-nav prev" type="button" aria-label="Thumbnail sebelumnya">&#8249;</button>
+        <button id="thumbNextBtn" class="thumb-nav next" type="button" aria-label="Thumbnail berikutnya">&#8250;</button>
+      </div>
+      <div class="thumb-dialog-foot">
+        <div id="thumbModalCaption" class="thumb-caption">-</div>
+        <div class="thumb-actions">
+          <a id="thumbModalVideoLink" class="thumb-act-primary" href="#" target="_blank" rel="noopener noreferrer">Tonton Video YouTube ↗</a>
+          <a id="thumbModalRawLink" class="thumb-act-secondary" href="#" target="_blank" rel="noopener noreferrer">Gambar Asli ↗</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="container">
@@ -653,6 +898,7 @@
               <th>CHANNEL</th>
               <th>VIRALITAS</th>
               <th style="text-align:center;">DELTA</th>
+              <th>VIDEO</th>
               <th>THUMBNAIL</th>
               <th>CAPTION</th>
               <th>USIA VIDEO</th>
@@ -660,7 +906,6 @@
               <th>VIEWS</th>
               <th>LIKES</th>
               <th>KOMENTAR</th>
-              <th>LINK</th>
             </tr>
           </thead>
           <tbody id="tableBody">
@@ -677,10 +922,12 @@
 
   <script>
     // GANTI URL DI BAWAH INI dengan URL Web App Google Apps Script Anda (hasil Deploy -> Web App)
-    const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxi99BaILol_Q048fwYgXeuyz0fA6LDJ_3_7Np6QRgQ8CEVkQj_rUwtrvgChFLMkowMjw/exec';
+    const WEBAPP_URL = 'TEMPEL_URL_WEB_APP_APPS_SCRIPT_DI_SINI';
     const PASS_KEY = 'yt_monitor_web_pass';
 
     let allRows = [];
+    let currentFilteredRows = [];
+    let activeThumbIndex = -1;
 
     function esc(str) {
       return String(str || '').replace(/[&<>"']/g, (c) => ({
@@ -832,6 +1079,7 @@
       });
 
       document.getElementById('rowCountInfo').textContent = `Menampilkan ${filtered.length} dari ${allRows.length} video`;
+      currentFilteredRows = filtered;
 
       const tbody = document.getElementById('tableBody');
       if (filtered.length === 0) {
@@ -843,7 +1091,7 @@
         const href = safeYtUrl(r.URL_VIDEO);
         const thumbHref = safeThumbUrl(r.THUMBNAIL);
         const thumbCell = thumbHref
-          ? `<a class="thumb-wrap" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="${esc(thumbHref)}" alt="Thumbnail" /></a>`
+          ? `<button type="button" class="thumb-btn" data-thumb-idx="${idx}" aria-label="Lihat thumbnail ${esc(r.CHANNEL)}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>Thumbnail</button>`
           : '-';
 
         const rawDelta = fmtDeltaDisplay(r);
@@ -860,7 +1108,7 @@
         return `
           <tr ${enterAttr}>
             <td class="rank-num">${idx + 1}</td>
-            <td>
+            <td class="channel-cell">
               <div class="channel-name">${esc(r.CHANNEL)}</div>
               <div class="sub-count">${fmtNum(r.SUBSCRIBER)} subscriber</div>
             </td>
@@ -871,6 +1119,7 @@
               </div>
             </td>
             <td class="num-cell" style="text-align:center;">${deltaHtml}</td>
+            <td><a class="link-btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Buka Video ↗</a></td>
             <td>${thumbCell}</td>
             <td><div class="title-cell" title="${esc(captionText)}">${esc(captionText)}</div></td>
             <td class="nowrap" title="Publish: ${esc(r.WAKTU_PUBLISH)}">${esc(r.USIA_VIDEO || '-')}</td>
@@ -878,11 +1127,111 @@
             <td class="num-cell">${fmtNum(r.VIEWS)}</td>
             <td class="num-cell">${fmtNum(r.LIKES)}</td>
             <td class="num-cell">${fmtNum(r.KOMENTAR)}</td>
-            <td><a class="link-btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Tonton ↗</a></td>
           </tr>
         `;
       }).join('');
     }
+
+    function findAdjacentThumbIndex(startIdx, step) {
+      let i = startIdx + step;
+      while (i >= 0 && i < currentFilteredRows.length) {
+        if (safeThumbUrl(currentFilteredRows[i].THUMBNAIL)) return i;
+        i += step;
+      }
+      return -1;
+    }
+
+    function openThumbModal(idx) {
+      const r = currentFilteredRows[idx];
+      if (!r) return;
+      const thumbUrl = safeThumbUrl(r.THUMBNAIL);
+      if (!thumbUrl) return;
+
+      activeThumbIndex = idx;
+      const modal = document.getElementById('thumbModal');
+      const img = document.getElementById('thumbModalImg');
+      const loader = document.getElementById('thumbLoader');
+      const fallback = document.getElementById('thumbFallback');
+      const deltaPill = document.getElementById('thumbModalDelta');
+
+      document.getElementById('thumbModalUser').textContent = r.CHANNEL || '-';
+      document.getElementById('thumbModalViral').textContent = `VIRALITAS ${fmtCompactPlus(r.VIRALITAS)}`;
+      const rawDelta = fmtDeltaDisplay(r);
+      if (rawDelta.startsWith('+')) {
+        deltaPill.textContent = `Delta ${rawDelta}`;
+        deltaPill.hidden = false;
+      } else {
+        deltaPill.hidden = true;
+      }
+      document.getElementById('thumbModalStats').textContent =
+        `${fmtNum(r.VIEWS)} views • ${fmtNum(r.LIKES)} likes • ${fmtNum(r.KOMENTAR)} komentar • ${r.USIA_VIDEO || '-'}`;
+      document.getElementById('thumbModalCaption').textContent = r.CAPTION || r.JUDUL || 'Tanpa caption';
+      document.getElementById('thumbModalVideoLink').href = safeYtUrl(r.URL_VIDEO);
+      document.getElementById('thumbModalRawLink').href = thumbUrl;
+
+      document.getElementById('thumbPrevBtn').hidden = findAdjacentThumbIndex(idx, -1) === -1;
+      document.getElementById('thumbNextBtn').hidden = findAdjacentThumbIndex(idx, 1) === -1;
+
+      fallback.classList.remove('active');
+      img.style.display = 'block';
+      img.classList.add('loading');
+      loader.classList.add('active');
+      img.onload = () => {
+        loader.classList.remove('active');
+        img.classList.remove('loading');
+      };
+      img.onerror = () => {
+        loader.classList.remove('active');
+        img.style.display = 'none';
+        fallback.classList.add('active');
+      };
+      img.src = thumbUrl;
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeThumbModal() {
+      const modal = document.getElementById('thumbModal');
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.getElementById('thumbModalImg').src = '';
+      document.body.style.overflow = '';
+      activeThumbIndex = -1;
+    }
+
+    document.getElementById('tableBody').addEventListener('click', (ev) => {
+      const btn = ev.target.closest('[data-thumb-idx]');
+      if (!btn) return;
+      const idx = Number(btn.getAttribute('data-thumb-idx'));
+      if (!Number.isNaN(idx)) openThumbModal(idx);
+    });
+    document.getElementById('thumbModalClose').addEventListener('click', closeThumbModal);
+    document.getElementById('thumbModal').addEventListener('click', (ev) => {
+      if (ev.target.id === 'thumbModal') closeThumbModal();
+    });
+    document.getElementById('thumbPrevBtn').addEventListener('click', () => {
+      const prevIdx = findAdjacentThumbIndex(activeThumbIndex, -1);
+      if (prevIdx !== -1) openThumbModal(prevIdx);
+    });
+    document.getElementById('thumbNextBtn').addEventListener('click', () => {
+      const nextIdx = findAdjacentThumbIndex(activeThumbIndex, 1);
+      if (nextIdx !== -1) openThumbModal(nextIdx);
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (activeThumbIndex === -1) return;
+      if (ev.key === 'Escape') closeThumbModal();
+      if (ev.key === 'ArrowLeft') {
+        const prevIdx = findAdjacentThumbIndex(activeThumbIndex, -1);
+        if (prevIdx !== -1) openThumbModal(prevIdx);
+      }
+      if (ev.key === 'ArrowRight') {
+        const nextIdx = findAdjacentThumbIndex(activeThumbIndex, 1);
+        if (nextIdx !== -1) openThumbModal(nextIdx);
+      }
+    });
 
     function showAuthGate(errMsg) {
       const overlay = document.getElementById('authOverlay');
